@@ -19,6 +19,10 @@ to a tree, and all its completions are connected while those edges stay
 fixed. The proof constructs common shorter edges for two different
 choices at the first length of disagreement. A seven-vertex example
 requires a simultaneous exchange when the longer edges are fixed.
+For a prescribed target shape we exhibit a seven-vertex obstruction
+to transporting individual edge lengths in one bridge replacement.
+An exhaustive search through ten vertices succeeds when only the
+bridge length and the sets of lengths on its two sides are prescribed.
 \end{abstract}
 
 \section{The reconfiguration theorem}
@@ -151,6 +155,79 @@ state and move, including preservation of the shared longest edges.
 On $V_8$ it reaches all $4{,}020$ states in a total of $26{,}286$
 moves across the separate routes. The count measures this construction;
 it is not a shortest-path or diameter estimate.
+
+\section{One bridge replacement with a prescribed target shape}
+Theorem~\ref{thm:main} constructs a sequence between two given labeled
+trees. Consider instead a tree shape $D$ (the donor) and a specified
+target shape $S$ on the same number of vertices. Starting with a
+graceful labeling of $D$, cut one edge and reconnect the two components
+at any pair of vertices giving shape $S$. Allow a fresh bijection of
+all vertices to the ranks. Index the new bridge by the position of the
+cut edge; every retained edge keeps its own index.
+
+\paragraph{A finite obstruction.}
+Let $S$ be the spider with three legs of length two. For every distinct
+donor shape that can become $S$ in one bridge replacement, there exists
+a graceful labeling for which every such replacement fails to preserve
+the indexed edge lengths. Failure persists even if the new length vector
+may be obtained from the old one by swapping the unit length with any
+one length. This is a permission to permute entries of a length vector
+on named edges, whereas a move in Theorem~\ref{thm:main} exchanges edges
+on fixed vertex ranks.
+
+The following are witnesses. In the table $ij$ denotes an edge, the
+rank string gives the labels of vertices $0,\ldots,6$ in order, and
+the last column counts the replacements giving shape $S$.
+\[
+\begin{array}{lcc}
+\text{Donor edges}&\text{Ranks}&\text{Replacements}\\ \hline
+01,\ 02,\ 03,\ 04,\ 15,\ 26&0264513&2\\
+01,\ 02,\ 03,\ 14,\ 15,\ 26&0364251&2\\
+01,\ 02,\ 03,\ 14,\ 25,\ 46&0456321&3\\
+01,\ 02,\ 13,\ 24,\ 35,\ 46&1564023&4
+\end{array}
+\]
+For a reproducible exhaustive proof, cut each edge of $S$ and rejoin its
+components in every way. Up to isomorphism the distinct shapes other
+than $S$ are exactly the four rows. Reverse the enumeration on each
+row, retaining all named replacements giving $S$. For each of the
+eleven replacements enumerate the $7!$ rank bijections and compare
+their length vectors with the six permitted vectors (identity included).
+There are zero matches. The script \texttt{verify\_spider.py} performs
+these tests. On $S$ with edges $01,02,03,14,25,36$, the same enumeration
+realizes every length from one to six on the prescribed edge $36$.
+Thus prescribing that edge's length alone cannot explain the failure.
+The witnesses leave open the possibility of success from another graceful
+labeling of the same donor.
+
+\paragraph{Component length sets: finite evidence.}
+Retain the bridge length and the set of internal edge lengths on each
+of the two components. Lengths may be reassigned within each component.
+Draw a directed arrow $D\to S$ if \emph{every} graceful labeling of $D$
+admits at least one such transfer to $S$. The cut, reattachment and new
+labeling may depend on the starting labeling. The search in
+\texttt{verify\_palettes.py} gives the following closure from the path.
+\[
+\begin{array}{r|rrrrrrrrrr}
+\text{Order}&1&2&3&4&5&6&7&8&9&10\\ \hline
+\text{Tree shapes}&1&1&1&2&3&6&11&23&47&106\\
+\text{Reached}&1&1&1&2&3&6&11&23&47&106
+\end{array}
+\]
+To reproduce the arrows, generate unrooted shapes by adjoining a leaf
+and deduplicating by tree isomorphism. Enumerate all graceful bijections
+of each shape. For every oriented cut of a labeled target, index the
+bridge length and first component's length set by the two component
+shapes rooted at the bridge endpoints. The second length set is the
+complement of the first set and the bridge length. For each donor
+labeling, query this index over all cuts and all choices of new roots.
+Matching rooted shapes identify the two sides up to isomorphism, and
+matching length sets certify the transfer. Intersect the supported
+targets across all labelings of each donor, then take directed
+reachability from the path. Every enumerated shape has a graceful
+labeling, so these intersections are nonvacuous. The search uses
+target labelings as input to the index. Constructing a suitable
+target labeling at arbitrary order remains open.
 
 \paragraph{Provenance.}
 Akram Younso directed the project. A ChatGPT research agent developed

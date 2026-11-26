@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26 — One-bridge transfers to a prescribed shape
+
+Added the seven-vertex obstruction, four witness labelings, terminal-edge flexibility check, and standalone replay scripts. Added the component-length reachability search through ten vertices and its quantifiers. Rebuilt the PDF.
+
+**Significance.** The obstruction disproves guaranteed one-step transfer of individual lengths from an arbitrary labeling of a suitable donor. The component-length rule succeeds at the enumerated orders; its general validity remains open.
+
 ## 2026-11-26 â€” Initial private manuscript
 
 Added the suffix-preserving connectivity theorem, constructive proof, seven-vertex single-exchange obstruction, comparison with prior work, and executable replay. Checked the star-to-target construction through nine vertices.
