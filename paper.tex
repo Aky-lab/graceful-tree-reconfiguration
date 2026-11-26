@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Reconfiguring gracefully labeled trees\\with a unit-edge exchange}
+\author{Akram Younso}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the vertex set $\{0,\ldots,m\}$ consider trees with one edge of
+each length from $1$ to $m$. We prove that all such trees are connected
+by exchanges which may change the unit edge and at most one other
+edge. More generally, every acyclic choice of the longest edges extends
+to a tree, and all its completions are connected while those edges stay
+fixed. The proof constructs common shorter edges for two different
+choices at the first length of disagreement. A seven-vertex example
+requires a simultaneous exchange when the longer edges are fixed.
+\end{abstract}
+
+\section{The reconfiguration theorem}
+Write $V_m=\{0,\ldots,m\}$ and give the edge $xy$ of the complete
+graph on $V_m$ length $|x-y|$. A \emph{state} is a spanning tree
+with one edge of each length $1,\ldots,m$. Thus vertex labels are
+fixed and different edge sets are distinguished, even when the trees
+are isomorphic. Write $T_s$ for the edge of length $s$ in a state $T$.
+Join distinct states $T,T'$ by a move when $T_s=T'_s$ for all but at
+most one $s\ge2$. The unit edge may change in the same move. A
+simultaneous replacement is a single step whose two endpoints are states.
+
+\begin{theorem}\label{thm:main}
+Fix $0\le d\le m$. Prescribe one edge of each length $d+1,\ldots,m$,
+and suppose these edges form a forest. There exists a state containing
+them. Any two such states are joined by a sequence of moves throughout
+which every prescribed edge stays fixed.
+\end{theorem}
+
+The empty prescription gives connectivity on all states. For instance
+the alternating sequence $0,m,1,m-1,2,m-2,\ldots$, stopped once every
+rank occurs, gives a path with successive lengths $m,m-1,\ldots,1$.
+The theorem takes this single path to every state. Reaching a specified
+abstract tree shape still requires that the shape admit a graceful
+labeling.
+
+\paragraph{Related work.}
+Li studies the same difference-colored spanning trees by counting them
+via rainbow maps and by removing cycles from such maps \cite{li}.
+Jamison and Kinnersley prove connectivity to a star for rainbow trees
+on a non-Boolean finite abelian group \cite[Sec.~4]{jk}. Their edge
+color is the group sum of the endpoints, and a pivot introduces a
+currently unused color. Here every available length occurs in every
+state. Maezawa reports joint work with Yamaguchi on connectivity by
+single flips for edge-colored host graphs \cite{my}. Our move reserves
+one specified length for a second exchange, and our assertion applies
+after fixing any feasible suffix of lengths.
+
+\newpage
+\section{Completion by decreasing length}
+At length $s$, the candidate edges are $(i,i+s)$ for
+$0\le i\le m-s$. Their connected components are the $s$ residue
+classes modulo $s$, each traversed in increasing order. In particular,
+if a graph $U$ on $V_m$ has no candidate of length $s$ between
+distinct components, each residue class lies in a single component of
+$U$. We use this observation twice.
+
+\begin{lemma}\label{lem:extend}
+Every acyclic prescription in Theorem~\ref{thm:main} has a completion.
+\end{lemma}
+\begin{proof}
+Choose the remaining edges in decreasing order. Before length $s$,
+the forest has $m-s$ edges and hence $s+1$ components, including
+isolated vertices. The $s$ residue classes cannot cover those components
+while each stays inside one. Add a length-$s$ edge between two
+components. After length one we have a spanning tree.
+\end{proof}
+
+\begin{lemma}\label{lem:common}
+Suppose $2\le d\le m$. Fix an acyclic prescription above $d$, and
+let $e,f$ be distinct edges of length $d$ each individually extending
+the prescription to a forest. The two forests have completions agreeing
+at every length $2,\ldots,d-1$.
+\end{lemma}
+\begin{proof}
+Work down from $s=d-1$ to $2$. The two partial forests agree at every
+length greater than $s$ except $d$. Their union $U$ therefore has
+$m-s+1$ edges. To keep both choices acyclic, it suffices to find one
+length-$s$ edge joining distinct components of $U$.
+
+Suppose none exists. Each residue class modulo $s$ lies inside one
+component. Moreover $U$ contains an edge of length $s+1$; its
+endpoints have different residues since $s\ge2$. Hence $U$ has at most
+$s-1$ components. A graph on $m+1$ vertices with that few components
+has at least $(m+1)-(s-1)=m-s+2$ edges, a contradiction. Add the same
+edge to both forests and continue.
+
+Each forest now has $m-1$ edges and two components. Some edge of the
+unit path $0,1,\ldots,m$ crosses its component cut. Complete each
+forest with any such edge. These last two choices may differ.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:extend} gives existence. For connectivity induct on
+$d$. For $d=0$ there is only one completion; for $d=1$ any two
+distinct completions differ only at the unit edge. If two states agree
+at length $d\ge2$, fix that edge too and apply induction. Otherwise
+apply Lemma~\ref{lem:common} to their two length-$d$ choices.
+The resulting completions are adjacent, since only length $d$ and
+possibly length one differ. Within each choice, induction connects the
+original state to its corresponding completion while keeping all lengths
+at least $d$ fixed. Concatenating the two paths with the intervening
+move gives the required sequence.
+\end{proof}
+
+\newpage
+\section{Why allow the unit edge to change?}
+On $V_6$ prescribe the following four edges:
+\[
+ \begin{array}{c|rrrr}
+  \text{length}&6&5&4&3\\ \hline
+  \text{endpoints}&(0,6)&(0,5)&(2,6)&(3,6)
+ \end{array}
+\]
+The components are $A=\{0,2,3,5,6\}$ and the singletons $\{1\}$ and
+$\{4\}$. Neither remaining length, one or two, can join the two
+singletons. Consequently a completion uses one length to join $1$ to
+$A$ and the other to join $4$ to $A$. A move changing only one edge
+must preserve this assignment: the singleton served by the unchanged
+edge already has its connection, and the other still needs its own.
+Both assignments occur:
+\[
+ \begin{array}{c|cc}
+   &\text{unit edge}&\text{length-two edge}\\ \hline
+   T &(0,1)&(2,4)\\
+   T'&(3,4)&(1,3)
+ \end{array}
+\]
+Thus the single-exchange graph for this prescription is disconnected,
+although $T$ and $T'$ are one simultaneous move apart. The example
+does not decide single-exchange connectivity when every length is free.
+
+\paragraph{Constructive check.}
+The accompanying Python verifier lists each choice of one edge per
+length and retains the connected choices. For each resulting target
+it runs the proof from the star centered at zero, using the largest
+length of disagreement for $d$ and choosing the first available edge
+in increasing order of its smaller endpoint. It checks every output
+state and move, including preservation of the shared longest edges.
+On $V_8$ it reaches all $4{,}020$ states in a total of $26{,}286$
+moves across the separate routes. The count measures this construction;
+it is not a shortest-path or diameter estimate.
+
+\paragraph{Provenance.}
+Akram Younso directed the project. A ChatGPT research agent developed
+the proof and constructive verifier. Codex checked the argument,
+compared related work, prepared the manuscript, and replayed the
+computation.
+
+\begin{thebibliography}{9}
+\bibitem{jk} R.~E. Jamison and W.~B. Kinnersley,
+\href{https://doi.org/10.1007/s10801-022-01120-7}{Rainbow spanning
+trees in abelian groups}, \emph{Journal of Algebraic Combinatorics} (2022).
+\bibitem{li} S.~Li,
+\href{https://arxiv.org/abs/2610.34877}{Rainbow maps and the number
+of graceful labelings of trees}, arXiv:2610.34877 (2026).
+\bibitem{my} S.~Maezawa, \emph{Reconfiguration graphs induced by rainbow
+spanning trees}, \href{https://www.math.sdu.edu.cn/info/1020/20246.htm}
+{Shandong University seminar}, 9 October 2024. Joint work with
+Y.~Yamaguchi, as described in the seminar abstract.
+\end{thebibliography}
+\end{document}
