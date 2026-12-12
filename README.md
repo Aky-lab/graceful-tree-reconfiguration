@@ -19,3 +19,11 @@ python verify_palettes.py
 For the original fixed-rank replay, each output row gives the maximum edge length, number of labeled trees, and total moves from the star to all targets. The last line is `8 4020 26286`. The verifier enumerates factorially many edge selections. Section 2 gives the proof for arbitrary order.
 
 Section 4 gives the four adverse donor labelings for a prescribed seven-vertex spider. The spider replay checks all 55,440 replacement/permutation pairs. The palette replay prints order, number of shapes, and number reached under universal donor transfers; its final row is 10 106 106. This is finite evidence through order ten.
+
+## Release v1.0
+
+Extended common completion to ordered color classes under a component condition, with a bound on the number of moves.
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+We welcome research support for access to models and computing resources. Contact [Akram Younso](mailto:AkramYounso@protonmail.com).

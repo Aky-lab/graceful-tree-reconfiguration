@@ -6,8 +6,9 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Reconfiguring gracefully labeled trees\\with a unit-edge exchange}
-\author{Akram Younso}
-\date{26 November 2026}
+\author{Akram Younso\\ \small Project director and contact person, Aky-lab\\
+\small\href{mailto:AkramYounso@protonmail.com}{\texttt{AkramYounso@protonmail.com}}}
+\date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -16,7 +17,7 @@ each length from $1$ to $m$. We prove that all such trees are connected
 by exchanges which may change the unit edge and at most one other
 edge. More generally, every acyclic choice of the longest edges extends
 to a tree, and all its completions are connected while those edges stay
-fixed. The proof constructs common shorter edges for two different
+fixed. We give a sufficient condition for the same conclusion with general ordered colors. The proof constructs common shorter edges for two different
 choices at the first length of disagreement. A seven-vertex example
 requires a simultaneous exchange when the longer edges are fixed.
 For a prescribed target shape we exhibit a seven-vertex obstruction
@@ -229,11 +230,29 @@ labeling, so these intersections are nonvacuous. The search uses
 target labelings as input to the index. Constructing a suitable
 target labeling at arbitrary order remains open.
 
-\paragraph{Provenance.}
-Akram Younso directed the project. A ChatGPT research agent developed
-the proof and constructive verifier. Codex checked the argument,
-compared related work, prepared the manuscript, and replayed the
-computation.
+\section{An ordered color criterion}
+The argument works beyond differences. Partition the edges of a graph on
+$m+1$ vertices into colors $C_1,\ldots,C_m$. Count isolated vertices as
+components. Suppose $C_s$ has at most $s$ components for every $s$, and
+for $2\le s<m$ either it has fewer than $s$ or every edge of $C_{s+1}$
+joins different components of $C_s$. Then every acyclic choice of one
+edge per color above $d$ extends to a rainbow tree. The space of completions
+has diameter at most $2^d-1$ if a move can change color one and at most
+one other color.
+
+Indeed a single partial forest has $s+1$ components, so some edge of
+$C_s$ joins two. For two partial forests differing at one higher color,
+their union has at least $s$ components. If no common choice crosses
+the union components, every component of $C_s$ lies within one of them.
+Equality is forced and the partitions coincide, contradicting the presence
+of a color-$(s+1)$ edge in the union. This applies when $2\le s<d$.
+Complete color one separately as before. The same induction bounds the
+diameter by twice the previous bound plus one, starting at zero. For
+differences, the components are residue classes and the next length
+crosses them. We do not assert sharpness of the diameter estimate.
+
+\paragraph{Project and research support.}
+Akram Younso directed the project and serves as contact. AI agents developed the arguments and verification code. Codex prepared and checked the manuscript. We welcome support from AI laboratories for model access and computing time to extend the proofs and their formal verification.
 
 \begin{thebibliography}{9}
 \bibitem{jk} R.~E. Jamison and W.~B. Kinnersley,
@@ -247,4 +266,4 @@ spanning trees}, \href{https://www.math.sdu.edu.cn/info/1020/20246.htm}
 {Shandong University seminar}, 9 October 2024. Joint work with
 Y.~Yamaguchi, as described in the seminar abstract.
 \end{thebibliography}
-\end{document}
+\smallskip\noindent{\small Manuscript and TeX source licensed under \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.}\end{document}

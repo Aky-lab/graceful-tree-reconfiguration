@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-11-26 — One-bridge transfers to a prescribed shape
+## v1.0 â€” 12 December 2026
+
+Extended common completion to ordered color classes under a component condition, with a bound on the number of moves. Rebuilt the paper and replayed the verification scripts.
+
+## 2026-11-26 ï¿½ One-bridge transfers to a prescribed shape
 
 Added the seven-vertex obstruction, four witness labelings, terminal-edge flexibility check, and standalone replay scripts. Added the component-length reachability search through ten vertices and its quantifiers. Rebuilt the PDF.
 
